@@ -7,13 +7,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -27,9 +30,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.resolveDefaults
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.finalprojectpartone.ui.theme.FinalProjectPartOneTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -67,125 +72,203 @@ fun Greeting(modifier: Modifier = Modifier) {
     var startButtonJob: Job? by remember { mutableStateOf(null) }
     var randButtonJob: Job? by remember { mutableStateOf(null) }
 
-    Row (
-//        horizontalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxSize()
-    ) {
-        Box(
-            modifier = modifier.size(150.dp).background(box1Color)
-        )
-        Box(
-            modifier = modifier.size(150.dp).background(box2Color)
-        )
-    }
-    Row (
-//        horizontalArrangement = Arrangement.Center,
-        modifier = Modifier.fillMaxSize().padding(top = 150.dp)
-    ) {
-        Box(
-            modifier = modifier.size(150.dp).background(box3Color)
-        )
-        Box(
-            modifier = modifier.size(150.dp).background(box4Color)
-        )
-    }
-    Row (
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.Bottom,
-        modifier = modifier.fillMaxSize()
-    ) {
-        if (start == 1) {
-            Button (    //start button
-                onClick = {
-                    start = 0
-                    startButtonJob = coroutine.launch(Dispatchers.Default) {
-                        while (true) {
-                            when (i) {      //repetitive if else statements
-                                1 -> {
-                                    box1Color = newColor
-                                    delay(1000)
-                                    box1Color = Color.Red
-                                    delay(1000)
-                                }
-                                2 -> {
-                                    box2Color = newColor
-                                    delay(1000)
-                                    box2Color = Color.Blue
-                                    delay(1000)
-                                }
-                                3 -> {
-                                    box4Color = newColor
-                                    delay(1000)
-                                    box4Color = Color.Green
-                                    delay(1000)
-                                }
-                                4 -> {
-                                    box3Color = newColor
-                                    delay(1000)
-                                    box3Color = Color.Yellow
-                                    delay(1000)
-                                    i = 0
-                                }
-                            }
-                            i++
-                        }
-                    }
+    var points by remember { mutableIntStateOf(0 )}
+    var numHits by remember { mutableIntStateOf(0)}
+    var numMisses by remember { mutableIntStateOf(0)}
 
-                },
-                modifier = Modifier.padding(end = 10.dp)
-            ) {
-                Text ("Clockwise!")
-            }
+    Column (
+        verticalArrangement = Arrangement.Top,
+        modifier = modifier.fillMaxSize().padding(start = 5.dp)
+    ) {
+        Row (
+            modifier = Modifier.fillMaxWidth().padding(bottom = 35.dp)
+        ) {
+            Text (
+                text = "Whack-A-Mole",
+                fontSize = 80.sp,
+                fontWeight = FontWeight.Bold,
+                lineHeight = 80.sp
+            )
+        }
 
-            Button (
-                onClick = {
-                    start = 0
-                    randButtonJob = coroutine.launch(Dispatchers.Default) {
-                        while (true) {
-                            val rand = (1..4).random()
-                            when (rand) {      //repetitive if else statements
-                                1 -> {
-                                    box1Color = newColor
-                                    delay(500)
-                                    box1Color = Color.Red
-                                    delay(500)
-                                }
-                                2 -> {
-                                    box2Color = newColor
-                                    delay(500)
-                                    box2Color = Color.Blue
-                                    delay(500)
-                                }
-                                3 -> {
-                                    box4Color = newColor
-                                    delay(500)
-                                    box4Color = Color.Green
-                                    delay(500)
-                                }
-                                4 -> {
-                                    box3Color = newColor
-                                    delay(500)
-                                    box3Color = Color.Yellow
-                                    delay(500)
-                                }
+        Row (
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Box(
+                modifier = Modifier.size(150.dp).background(box1Color)
+                    .clickable(
+                        onClick = {
+                            if (box1Color == newColor) {
+                                points += 20
+                                numHits += 1
+                            } else if (box1Color == Color.Red) {
+                                points -= 100
+                                numMisses += 1
                             }
                         }
+                    )
+            )
+            Box(
+                modifier = Modifier.size(150.dp).background(box2Color)
+                    .clickable(
+                        onClick = {
+                            if (box2Color == newColor) {
+                                points += 20
+                                numHits += 1
+                            } else {
+                                points -= 100
+                                numMisses += 1
+                            }
+                        }
+                    )
+            )
+        }
+        Row (
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)
+        ) {
+            Box(
+                modifier = Modifier.size(150.dp).background(box3Color)
+                    .clickable(
+                        onClick = {
+                            if (box3Color == newColor) {
+                                points += 20
+                                numHits += 1
+                            } else {
+                                points -= 100
+                                numMisses += 1
+                            }
+                        }
+                    )
+            )
+            Box(
+                modifier = Modifier.size(150.dp).background(box4Color)
+                    .clickable(
+                        onClick = {
+                            if (box4Color == newColor) {
+                                points += 20
+                                numHits += 1
+                            } else {
+                                points -= 100
+                                numMisses += 1
+                            }
+                        }
+                    )
+            )
 
-                    }
-                },
-                modifier = Modifier.padding(start = 10.dp)
-            ) {
-                Text("Randomize!")
-            }
-        } else if (start == 0) {
-            Button (
-                onClick = {
-                    start = 1
-                    startButtonJob?.cancel()
-                    randButtonJob?.cancel()
+        }
+
+
+        Column (
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth().padding(top = 5.dp)
+        ) {
+            Text ("Points: $points")
+            Text ("Moles hit: $numHits")
+            Text ("Misses: $numMisses")
+        }
+
+        Row (
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.Bottom,
+            modifier = Modifier.fillMaxSize()
+        ) {
+//            if (start == 1) {
+//                Button (    //start button clockwise
+//                    onClick = {
+//                        start = 0
+//                        startButtonJob = coroutine.launch(Dispatchers.Default) {
+//                            while (true) {
+//                                when (i) {      //repetitive if else statements
+//                                    1 -> {
+//                                        box1Color = newColor
+//                                        delay(1000)
+//                                        box1Color = Color.Red
+//                                        delay(1000)
+//                                    }
+//                                    2 -> {
+//                                        box2Color = newColor
+//                                        delay(1000)
+//                                        box2Color = Color.Blue
+//                                        delay(1000)
+//                                    }
+//                                    3 -> {
+//                                        box4Color = newColor
+//                                        delay(1000)
+//                                        box4Color = Color.Green
+//                                        delay(1000)
+//                                    }
+//                                    4 -> {
+//                                        box3Color = newColor
+//                                        delay(1000)
+//                                        box3Color = Color.Yellow
+//                                        delay(1000)
+//                                        i = 0
+//                                    }
+//                                }
+//                                i++
+//                            }
+//                        }
+//
+//                    },
+//                    modifier = Modifier.padding(end = 10.dp)
+//                ) {
+//                    Text ("Clockwise!")
+//                }
+            if (start == 1) {
+                Button (
+                    onClick = {
+                        start = 0
+                        randButtonJob = coroutine.launch(Dispatchers.Default) {
+                            while (true) {
+                                val rand = (1..4).random()
+                                when (rand) {      //repetitive if else statements
+                                    1 -> {
+                                        box1Color = newColor
+                                        delay(1500)
+                                        box1Color = Color.Red
+                                        delay(500)
+                                    }
+                                    2 -> {
+                                        box2Color = newColor
+                                        delay(1500)
+                                        box2Color = Color.Blue
+                                        delay(500)
+                                    }
+                                    3 -> {
+                                        box4Color = newColor
+                                        delay(1500)
+                                        box4Color = Color.Green
+                                        delay(500)
+                                    }
+                                    4 -> {
+                                        box3Color = newColor
+                                        delay(1500)
+                                        box3Color = Color.Yellow
+                                        delay(500)
+                                    }
+                                }
+                            }
+
+                        }
+                    },
+                    modifier = Modifier.padding(start = 10.dp)
+                ) {
+                    Text("Play!")
                 }
-            ) {
-                Text("Stop!")
+            } else if (start == 0) {
+                Button (
+                    onClick = {
+                        start = 1
+                        startButtonJob?.cancel()
+                        randButtonJob?.cancel()
+                    }
+                ) {
+                    Text("Stop!")
+                }
             }
         }
     }
